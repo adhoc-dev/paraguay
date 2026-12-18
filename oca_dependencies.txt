@@ -1,0 +1,1 @@
+oca-l10n-paraguay https://github.com/OCA/l10n-paraguay.git
