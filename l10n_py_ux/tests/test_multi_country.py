@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from odoo import Command
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 from odoo.exceptions import UserError
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -87,3 +87,35 @@ class TestMultiCountry(AccountTestInvoicingCommon):
         invoice.l10n_py_authorization_id = self.authorization_py
         invoice.action_post()
         self.assertEqual(invoice.l10n_py_edi_status, "to_send")
+
+    def test_user_does_not_see_other_company_edi_records(self):
+        company_py = self.company_py
+        connector = self.env["l10n_py.edi.connector"].create(
+            {"name": "SIFEN PY", "company_id": company_py.id, "provider_type": "sifen"}
+        )
+        invoice = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "company_id": company_py.id,
+                "journal_id": self.company_data_py["default_journal_sale"].id,
+                "partner_id": self.partner_a.id,
+            }
+        )
+        log = self.env["l10n_py.edi.log"].create(
+            {"operation_type": "send", "provider": "sifen", "document_id": invoice.id}
+        )
+        self.assertEqual(log.company_id, company_py)
+        inutilization = self.env["l10n_py.number.inutilization"].create(
+            {"authorization_id": self.authorization_py.id, "number_from": 9990, "number_to": 10000, "motive": "Test"}
+        )
+
+        user_ar = new_test_user(
+            self.env,
+            login="user_ar",
+            groups="account.group_account_manager",
+            company_id=self.company_ar.id,
+            company_ids=[Command.set(self.company_ar.ids)],
+        )
+        self.assertFalse(connector.with_user(user_ar).search([("id", "=", connector.id)]))
+        self.assertFalse(log.with_user(user_ar).search([("id", "=", log.id)]))
+        self.assertFalse(inutilization.with_user(user_ar).search([("id", "=", inutilization.id)]))
