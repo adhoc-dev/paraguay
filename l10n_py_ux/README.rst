@@ -22,6 +22,7 @@ para lo que OCA no incorpora o demora en incorporar.
 * Reglas multicompañía para los timbrados, los documentos asociados, el
   conector, los logs, las inutilizaciones y el
   transporte. El log guarda la compañía de su factura.
+* Un RUC de 9 dígitos sin guion se toma como base y dígito verificador.
 
 Installation
 ============
