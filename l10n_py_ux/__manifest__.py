@@ -9,6 +9,7 @@
         "l10n_py_edi_sifen",
     ],
     "data": [
+        "security/l10n_py_ux_security.xml",
         "views/account_move_views.xml",
     ],
     "installable": True,

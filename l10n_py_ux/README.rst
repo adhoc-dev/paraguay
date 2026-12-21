@@ -19,6 +19,9 @@ para lo que OCA no incorpora o demora en incorporar.
   enviar a SIFEN, no se pueden enviar, reintentar ni cancelar, y no muestran
   el timbrado, la información fiscal paraguaya, el reporte KuDE,
   los botones ni la pestaña de facturación electrónica.
+* Reglas multicompañía para los timbrados, los documentos asociados, el
+  conector, los logs, las inutilizaciones y el
+  transporte. El log guarda la compañía de su factura.
 
 Installation
 ============

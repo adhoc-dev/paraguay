@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from odoo import Command
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 from odoo.exceptions import UserError
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -96,3 +96,40 @@ class TestMultiCountry(AccountTestInvoicingCommon):
         kude = self.env.ref("l10n_py_edi_base.action_kude_report")
         self.assertEqual(kude.get_valid_action_reports("account.move", invoice.ids), kude.ids)
         self.assertEqual(invoice.l10n_py_edi_status, "to_send")
+
+    def test_user_does_not_see_other_company_edi_records(self):
+        company_py = self.company_py
+        connector = self.env["l10n_py.edi.connector"].create(
+            {"name": "SIFEN PY", "company_id": company_py.id, "provider_type": "sifen"}
+        )
+        invoice = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "company_id": company_py.id,
+                "journal_id": self.company_data_py["default_journal_sale"].id,
+                "partner_id": self.partner_a.id,
+            }
+        )
+        log = self.env["l10n_py.edi.log"].create(
+            {"operation_type": "send", "provider": "sifen", "document_id": invoice.id}
+        )
+        self.assertEqual(log.company_id, company_py)
+        inutilization = self.env["l10n_py.number.inutilization"].create(
+            {"authorization_id": self.authorization_py.id, "number_from": 9990, "number_to": 10000, "motive": "Test"}
+        )
+        associated_document = self.env["l10n_py.associated.document"].create(
+            {"move_id": invoice.id, "association_type": "1", "cdc": "0" * 44}
+        )
+
+        user_us = new_test_user(
+            self.env,
+            login="user_us",
+            groups="account.group_account_manager",
+            company_id=self.company_us.id,
+            company_ids=[Command.set(self.company_us.ids)],
+        )
+        self.assertFalse(connector.with_user(user_us).search([("id", "=", connector.id)]))
+        self.assertFalse(log.with_user(user_us).search([("id", "=", log.id)]))
+        self.assertFalse(inutilization.with_user(user_us).search([("id", "=", inutilization.id)]))
+        self.assertFalse(self.authorization_py.with_user(user_us).search([("id", "=", self.authorization_py.id)]))
+        self.assertFalse(associated_document.with_user(user_us).search([("id", "=", associated_document.id)]))
