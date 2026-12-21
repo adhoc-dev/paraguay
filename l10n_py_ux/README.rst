@@ -17,6 +17,8 @@ para lo que OCA no incorpora o demora en incorporar.
 * Las facturas de compañías cuyo país fiscal no es Paraguay no quedan para
   enviar a SIFEN, no se pueden enviar, reintentar ni cancelar, y no muestran
   los botones ni la pestaña de facturación electrónica.
+* Reglas multicompañía para el conector, los logs, las inutilizaciones y el
+  transporte. El log guarda la compañía de su factura.
 
 Installation
 ============
