@@ -19,6 +19,7 @@ para lo que OCA no incorpora o demora en incorporar.
   los botones ni la pestaña de facturación electrónica.
 * Reglas multicompañía para el conector, los logs, las inutilizaciones y el
   transporte. El log guarda la compañía de su factura.
+* Un RUC de 9 dígitos sin guion se toma como base y dígito verificador.
 
 Installation
 ============
