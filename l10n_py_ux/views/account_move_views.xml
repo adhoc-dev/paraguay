@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_move_form_edi" model="ir.ui.view">
+        <field name="name">account.move.form.edi.l10n_py_ux</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="l10n_py_edi_base.view_move_form_edi" />
+        <field name="arch" type="xml">
+            <page name="l10n_py_edi" position="attributes">
+                <attribute name="invisible" add="country_code != 'PY'" separator=" or " />
+            </page>
+            <button name="action_preview_xml" position="attributes">
+                <attribute name="invisible" add="country_code != 'PY'" separator=" or " />
+            </button>
+            <button name="action_preview_kude" position="attributes">
+                <attribute name="invisible" add="country_code != 'PY'" separator=" or " />
+            </button>
+            <button name="action_l10n_py_preview_qr" position="attributes">
+                <attribute name="invisible" add="country_code != 'PY'" separator=" or " />
+            </button>
+            <button name="action_send_edi" position="attributes">
+                <attribute name="invisible" add="country_code != 'PY'" separator=" or " />
+            </button>
+            <button name="action_retry_edi" position="attributes">
+                <attribute name="invisible" add="country_code != 'PY'" separator=" or " />
+            </button>
+            <button name="action_cancel_edi" position="attributes">
+                <attribute name="invisible" add="country_code != 'PY'" separator=" or " />
+            </button>
+            <button name="action_download_xml" position="attributes">
+                <attribute name="invisible" add="country_code != 'PY'" separator=" or " />
+            </button>
+            <button name="action_download_kude" position="attributes">
+                <attribute name="invisible" add="country_code != 'PY'" separator=" or " />
+            </button>
+        </field>
+    </record>
+</odoo>

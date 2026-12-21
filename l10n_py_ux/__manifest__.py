@@ -8,6 +8,9 @@
     "depends": [
         "l10n_py_edi_sifen",
     ],
+    "data": [
+        "views/account_move_views.xml",
+    ],
     "installable": True,
     "auto_install": ["l10n_py_edi_sifen"],
 }
