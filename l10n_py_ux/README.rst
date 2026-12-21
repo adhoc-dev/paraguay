@@ -14,6 +14,11 @@ para lo que OCA no incorpora o demora en incorporar.
 * Una compañía nueva no toma Paraguay como país por defecto: toma el de su
   contacto, como en Odoo sin la localización, para que la localización no
   cambie nada en una base con compañías de otros países.
+* El número completo de factura queda oculto por defecto en el listado.
+* Las facturas de compañías cuyo país fiscal no es Paraguay no quedan para
+  enviar a SIFEN, no se pueden enviar, reintentar ni cancelar, y no muestran
+  el timbrado, la información fiscal paraguaya, el reporte KuDE,
+  los botones ni la pestaña de facturación electrónica.
 
 Installation
 ============
