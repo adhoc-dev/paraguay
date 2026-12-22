@@ -3,7 +3,6 @@
     "author": "ADHOC SA",
     "website": "www.adhoc.com.ar",
     "category": "Localization",
-    "countries": ["py"],
     "license": "LGPL-3",
     "version": "18.0.1.0.0",
     "depends": [

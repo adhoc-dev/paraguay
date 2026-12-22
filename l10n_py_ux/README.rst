@@ -11,8 +11,9 @@ para lo que OCA no incorpora o demora en incorporar.
 
 **Funcionalidades:**
 
-* Una compañía nueva no toma Paraguay como país por defecto, para que la
-  localización no cambie nada en una base con compañías de otros países.
+* Una compañía nueva no toma Paraguay como país por defecto: toma el de su
+  contacto, como en Odoo sin la localización, para que la localización no
+  cambie nada en una base con compañías de otros países.
 
 Installation
 ============
