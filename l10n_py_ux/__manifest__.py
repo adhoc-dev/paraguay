@@ -4,7 +4,7 @@
     "website": "www.adhoc.com.ar",
     "category": "Localization",
     "license": "LGPL-3",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "depends": [
         "l10n_py_edi_sifen",
     ],
