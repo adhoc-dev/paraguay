@@ -54,3 +54,49 @@ msgid ""
 msgstr ""
 "Solo se pueden enviar a SIFEN las facturas de una compañía cuyo país fiscal "
 "es Paraguay: %s"
+
+#. module: l10n_py_ux
+#. odoo-python
+#: code:addons/l10n_py_ux/models/account_move.py:0
+msgid "An invoice in foreign currency needs an exchange rate greater than zero."
+msgstr "Una factura en moneda extranjera necesita un tipo de cambio mayor a cero."
+
+#. module: l10n_py_ux
+#. odoo-python
+#: code:addons/l10n_py_ux/models/account_move.py:0
+msgid "Only posted invoices with a document number can be sent to SIFEN."
+msgstr "Solo se pueden enviar a SIFEN facturas publicadas y con número de documento."
+
+#. module: l10n_py_ux
+#. odoo-python
+#: code:addons/l10n_py_ux/models/account_move.py:0
+msgid "The city of the company is not in the SIFEN catalog for its department: check its address."
+msgstr "La ciudad de la compañía no está en el catálogo de SIFEN para su departamento: revise su dirección."
+
+#. module: l10n_py_ux
+#. odoo-python
+#: code:addons/l10n_py_ux/models/account_move.py:0
+msgid "Set the description of the economic activity of the company."
+msgstr "Configure la descripción de la actividad económica de la compañía."
+
+#. module: l10n_py_ux
+#. odoo-python
+#: code:addons/l10n_py_ux/models/account_move.py:0
+msgid ""
+"Set the customer as a non-taxpayer with its type of identity document. A "
+"foreign customer cannot be unnamed."
+msgstr ""
+"Configure al cliente como no contribuyente, con su tipo de documento de "
+"identidad. Un cliente del exterior no puede ser innominado."
+
+#. module: l10n_py_ux
+#. odoo-python
+#: code:addons/l10n_py_ux/models/account_move.py:0
+msgid "Set the economic activity code of the company: up to 8 numbers or uppercase letters."
+msgstr "Configure el código de actividad económica de la compañía: hasta 8 números o letras mayúsculas."
+
+#. module: l10n_py_ux
+#. odoo-python
+#: code:addons/l10n_py_ux/models/account_move.py:0
+msgid "The unit of measure code %(code)s of the product %(product)s is not in the SIFEN catalog."
+msgstr "El código de unidad de medida %(code)s del producto %(product)s no está en el catálogo de SIFEN."
