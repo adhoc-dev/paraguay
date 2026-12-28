@@ -86,11 +86,15 @@ class TestMultiCountry(AccountTestInvoicingCommon):
         for action in (invoice.action_send_edi, invoice.action_retry_edi, invoice.action_cancel_edi):
             with self.assertRaises(UserError):
                 action()
+        kude = self.env.ref("l10n_py_edi_base.action_kude_report")
+        self.assertFalse(kude.get_valid_action_reports("account.move", invoice.ids))
 
     def test_paraguayan_invoice_goes_to_sifen(self):
         invoice = self._create_invoice(self.company_data_py)
         invoice.l10n_py_authorization_id = self.authorization_py
         invoice.action_post()
+        kude = self.env.ref("l10n_py_edi_base.action_kude_report")
+        self.assertEqual(kude.get_valid_action_reports("account.move", invoice.ids), kude.ids)
         self.assertEqual(invoice.l10n_py_edi_status, "to_send")
 
     def test_user_does_not_see_other_company_edi_records(self):
