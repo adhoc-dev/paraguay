@@ -117,6 +117,9 @@ class TestMultiCountry(AccountTestInvoicingCommon):
         inutilization = self.env["l10n_py.number.inutilization"].create(
             {"authorization_id": self.authorization_py.id, "number_from": 9990, "number_to": 10000, "motive": "Test"}
         )
+        associated_document = self.env["l10n_py.associated.document"].create(
+            {"move_id": invoice.id, "association_type": "1", "cdc": "0" * 44}
+        )
 
         user_us = new_test_user(
             self.env,
@@ -128,3 +131,5 @@ class TestMultiCountry(AccountTestInvoicingCommon):
         self.assertFalse(connector.with_user(user_us).search([("id", "=", connector.id)]))
         self.assertFalse(log.with_user(user_us).search([("id", "=", log.id)]))
         self.assertFalse(inutilization.with_user(user_us).search([("id", "=", inutilization.id)]))
+        self.assertFalse(self.authorization_py.with_user(user_us).search([("id", "=", self.authorization_py.id)]))
+        self.assertFalse(associated_document.with_user(user_us).search([("id", "=", associated_document.id)]))
