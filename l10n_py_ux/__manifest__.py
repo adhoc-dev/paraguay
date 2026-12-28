@@ -11,6 +11,7 @@
     "data": [
         "security/l10n_py_ux_security.xml",
         "views/account_move_views.xml",
+        "views/sifen_fixes_views.xml",
     ],
     "installable": True,
     "auto_install": ["l10n_py_edi_sifen"],

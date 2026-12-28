@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Fixes proposed to OCA/l10n-paraguay: remove this file when they are merged there -->
+<odoo>
+    <record id="view_move_form_edi_posted" model="ir.ui.view">
+        <field name="name">account.move.form.edi.posted.l10n_py_ux</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="l10n_py_edi_base.view_move_form_edi" />
+        <field name="arch" type="xml">
+            <button name="action_send_edi" position="attributes">
+                <attribute name="invisible" add="state != 'posted'" separator=" or " />
+            </button>
+            <button name="action_retry_edi" position="attributes">
+                <attribute name="invisible" add="state != 'posted'" separator=" or " />
+            </button>
+        </field>
+    </record>
+
+    <record id="view_company_form_edi" model="ir.ui.view">
+        <field name="name">res.company.form.edi.l10n_py_ux</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="l10n_py_edi_base.view_company_form_edi" />
+        <field name="arch" type="xml">
+            <field name="l10n_py_economic_activity" position="before">
+                <field name="l10n_py_economic_activity_code" />
+            </field>
+        </field>
+    </record>
+
+    <template id="kude_report_template" inherit_id="l10n_py_edi_base.kude_report_template">
+        <xpath expr="//span[@t-field='doc.invoice_payment_term_id.name']/.." position="attributes">
+            <attribute name="t-if">doc._l10n_py_is_credit()</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='doc.invoice_payment_term_id.name']" position="after">
+            <span t-if="not doc.invoice_payment_term_id" t-field="doc.invoice_date_due" />
+        </xpath>
+    </template>
+</odoo>

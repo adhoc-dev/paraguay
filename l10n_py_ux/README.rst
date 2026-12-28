@@ -23,6 +23,20 @@ para lo que OCA no incorpora o demora en incorporar.
   conector, los logs, las inutilizaciones y el
   transporte. El log guarda la compañía de su factura.
 * Un RUC de 9 dígitos sin guion se toma como base y dígito verificador.
+* El dígito verificador del cliente se recalcula siempre que cambia el RUC,
+  también al importar.
+* Correcciones del documento que se envía a SIFEN, hasta que OCA las incorpore:
+  precio con IVA y descuento de cada ítem, cantidad en la unidad del producto,
+  totales de IVA, "Pago inmediato" como contado, código y nombre de los
+  departamentos y ciudades, nombre del tipo de transacción, de la moneda y del
+  país, fecha y hora de la firma, y firma sin prefijo.
+* Las ciudades se buscan por nombre en el catálogo de SIFEN (``data/sifen_cities.csv``).
+  Si no está la de la compañía, no se envía; si no está la del cliente, no se informa
+  su dirección: SIFEN la exige completa, con número, departamento y ciudad.
+* La descripción de la actividad económica de la compañía tiene que ser igual a la
+  que SIFEN tiene para ese código.
+* Antes de enviar se controla que la factura esté publicada y que tenga actividad
+  económica, tipo de cambio y unidad de medida válidos.
 
 Installation
 ============
