@@ -1,3 +1,4 @@
+import base64
 from datetime import timedelta
 
 from cryptography import x509
@@ -129,6 +130,18 @@ class TestSifenFixes(AccountTestInvoicingCommon):
         # Odoo sets today as the due date of a backdated invoice
         invoice = self._create_invoice({"price_unit": 1000}, invoice_date=today - timedelta(days=2))
         self.assertEqual(invoice._prepare_payment_condition()["tipo"], 1)
+
+    def test_kude_in_foreign_currency(self):
+        invoice = self._create_invoice({"price_unit": 251.25}, currency_id=self.env.ref("base.USD").id)
+        invoice.write({"l10n_py_edi_xml": base64.b64encode(b"<rDE/>"), "l10n_py_cdc": "1" * 44})
+        self.assertTrue(invoice.l10n_py_amount_total_words.endswith("americanos con 38/100"))
+        # In test mode the report is HTML
+        invoice._generate_kude()
+        kude = base64.b64decode(invoice.l10n_py_kude_pdf).decode()
+        self.assertIn("276.38", kude)
+        # Price of the item, with taxes
+        self.assertRegex(kude, r"276\.38[\s\S]*276\.38[\s\S]*Total Operaci")
+        self.assertNotIn("Gs.", kude)
 
     def test_validations(self):
         invoice = self._create_invoice({"price_unit": 1000})

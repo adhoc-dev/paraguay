@@ -35,6 +35,8 @@ para lo que OCA no incorpora o demora en incorporar.
   su dirección: SIFEN la exige completa, con número, departamento y ciudad.
 * La descripción de la actividad económica de la compañía tiene que ser igual a la
   que SIFEN tiene para ese código.
+* El KuDE de una factura en otra moneda se genera con el reporte de Odoo: la
+  librería ``pykude`` escribe todos los importes en guaraníes y sin decimales.
 * Antes de enviar se controla que la factura esté publicada y que tenga actividad
   económica, tipo de cambio y unidad de medida válidos.
 

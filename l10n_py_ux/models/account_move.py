@@ -1,3 +1,4 @@
+import base64
 import re
 
 from odoo import fields, models
@@ -42,6 +43,30 @@ class AccountMove(models.Model):
     def action_cancel_edi(self):
         self._l10n_py_check_sifen_country()
         return super().action_cancel_edi()
+
+    def _generate_kude(self):
+        """pykude prints every amount as whole guaranies: use the report of Odoo for other currencies."""
+        self.ensure_one()
+        if not self.l10n_py_edi_xml or self.currency_id.name == "PYG":
+            return super()._generate_kude()
+        pdf, _type = self.env["ir.actions.report"]._render_qweb_pdf("l10n_py_edi_base.action_kude_report", self.ids)
+        self.l10n_py_kude_pdf = base64.b64encode(pdf)
+        self.l10n_py_kude_filename = f"KUDE_{self.l10n_py_cdc}.pdf"
+
+    def action_preview_kude(self):
+        self.ensure_one()
+        if self.currency_id.name == "PYG":
+            return super().action_preview_kude()
+        if not self.l10n_py_edi_xml:
+            self.action_preview_xml()
+        return self.env.ref("l10n_py_edi_base.action_kude_report").report_action(self)
+
+    def _compute_l10n_py_amount_total_words(self):
+        super()._compute_l10n_py_amount_total_words()
+        for move in self.filtered("l10n_py_amount_total_words"):
+            cents = round(move.amount_total * 100) % 100
+            if cents:
+                move.l10n_py_amount_total_words += f" con {cents:02d}/100"
 
     # === Fixes proposed to OCA/l10n-paraguay: remove from here on when they are merged there ===
 

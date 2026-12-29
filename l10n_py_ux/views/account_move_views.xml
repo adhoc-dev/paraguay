@@ -66,4 +66,22 @@
     <record id="l10n_py_edi_base.action_kude_report" model="ir.actions.report">
         <field name="domain">[('country_code', '=', 'PY'), ('move_type', 'in', ('out_invoice', 'out_refund'))]</field>
     </record>
+
+    <!-- What the SIFEN connector sends: prices with taxes, in the unit of the product -->
+    <template id="kude_report_template" inherit_id="l10n_py_edi_base.kude_report_template">
+        <xpath expr="//span[@t-field='line.quantity']" position="replace">
+            <t t-set="item" t-value="{'cantidad': line.quantity, 'precioUnitario': line.price_unit}" />
+            <t t-if="doc._l10n_py_uses_sifen()" t-set="item" t-value="doc._l10n_py_sifen_item_data(line)" />
+            <span t-out="item['cantidad']" t-options='{"widget": "float", "precision": 2}' />
+        </xpath>
+        <xpath expr="//span[@t-field='line.price_unit']" position="replace">
+            <span
+                t-out="item.get('precioUnitario', 0)"
+                t-options='{"widget": "monetary", "display_currency": doc.currency_id}'
+            />
+        </xpath>
+        <xpath expr="//span[@t-field='doc.l10n_py_amount_total_pyg']" position="attributes">
+            <attribute name="t-options">{"widget": "monetary", "display_currency": env.ref('base.PYG')}</attribute>
+        </xpath>
+    </template>
 </odoo>
