@@ -28,3 +28,14 @@ class TestRuc(TransactionCase):
     def test_ruc_base_without_hyphen_unchanged(self):
         partner = self.env["res.partner"].create(dict(self.partner_vals, vat="80012345"))
         self.assertEqual(partner.vat, "80012345-0")
+
+    def test_check_digit_follows_ruc(self):
+        """The check digit is right however the RUC is written, also when importing both fields."""
+        both = {"vat": "80012345-0", "l10n_py_ruc": "80012345"}
+        partner = self.env["res.partner"].create({**self.partner_vals, **both})
+        self.assertEqual(partner.l10n_py_ruc_dv, "0")
+        for vals in (both, {"l10n_py_ruc": "80012345"}):
+            partner = self.env["res.partner"].create(dict(self.partner_vals, vat="80009401-8"))
+            self.assertEqual(partner.l10n_py_ruc_dv, "8")
+            partner.write(vals)
+            self.assertEqual(partner.l10n_py_ruc_dv, "0")
