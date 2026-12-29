@@ -4,11 +4,13 @@ import re
 from datetime import datetime
 from decimal import Decimal
 from functools import lru_cache
+from importlib.metadata import version
 from importlib.resources import files
 
 from cryptography.hazmat.primitives.serialization import Encoding, pkcs12
 from lxml import etree
 from odoo import models
+from odoo.tools import parse_version
 from pysifen.de.bindings.de_v150.de_types_v150 import TdDesTiTran, TdDtipDocRecValue
 from pysifen.de.bindings.de_v150.departamentos_v141 import TDesDepartamento
 from zoneinfo import ZoneInfo
@@ -155,8 +157,9 @@ class L10nPyEdiConnector(models.Model):
             c14n_algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
         )
         signer.namespaces = {None: namespaces.ds}
-        # Before 4.2, signxml signs an xmlns that is not in the document
-        signer.excise_empty_xmlns_declarations = True
+        # Old signxml signs an xmlns that is not in the document; version 5 deprecates this
+        if parse_version(version("signxml")) < parse_version("5"):
+            signer.excise_empty_xmlns_declarations = True
         signed = signer.sign(
             etree.fromstring(xml_de.encode()),
             key=key,
