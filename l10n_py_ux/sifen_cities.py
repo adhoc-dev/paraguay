@@ -24,6 +24,44 @@ ABBREVIATIONS = {
     "1RA": "PRIMERA",
 }
 
+# Cities of l10n_py_base with another name in the catalog: department and name to code
+ALIASES = {
+    (3, "GENERAL ELIZARDO AQUINO"): "177",
+    (3, "GENERAL FRANCISCO ISIDORO RESQUIN"): "1684",
+    (3, "GUAJAYVI"): "5712",
+    (3, "SAN PEDRO DEL YCUAMANDYYU"): "1157",
+    (4, "MBOCAYATY DEL YHAGUY"): "5891",
+    (5, "CAPITAN MAURICIO JOSE TROCHE"): "2810",
+    (5, "DOCTOR BOTTRELL"): "2881",
+    (5, "PASO YOBAI"): "4595",
+    (6, "DOCTOR CECILIO BAEZ"): "3181",
+    (6, "DOCTOR J EULOGIO ESTIGARRIBIA"): "752",
+    (6, "DOCTOR JUAN MANUEL FRUTOS"): "675",
+    (6, "JOSE DOMINGO OCAMPOS"): "757",
+    (6, "MARISCAL FRANCISCO SOLANO LOPEZ"): "792",
+    (6, "NUEVA LONDRES"): "3222",
+    (6, "RAUL ARSENIO OVIEDO"): "778",
+    (6, "SAN JOSE DE LOS ARROYOS"): "561",
+    (7, "DOCTOR MOISES S BERTONI"): "4411",
+    (7, "GENERAL HIGINIO MORINIGO"): "4376",
+    (8, "CARLOS ANTONIO LOPEZ"): "1456",
+    (8, "GENERAL ARTIGAS"): "1861",
+    (8, "MAYOR JULIO DIONISIO OTANO"): "1471",
+    (9, "SAN JUAN BAUTISTA DE LAS MISIONES"): "1524",
+    (10, "ROQUE GONZALEZ DE SANTA CRUZ"): "5244",
+    (11, "DOCTOR JUAN LEON MALLORQUIN"): "3435",
+    (11, "DOCTOR RAUL PENA"): "6620",
+    (11, "ITAKYRY"): "3461",
+    (13, "MAYOR JOSE DEJESUS MARTINEZ"): "4137",
+    (13, "SAN JUAN BAUTISTA DE NEEMBUCU"): "4149",
+    (15, "GENERAL JOSE MARIA BRUGUEZ"): "3666",
+    (15, "PUERTO PINASCO"): "3864",
+    (16, "MARISCAL JOSE FELIX ESTIGARRIBIA"): "5506",
+    (18, "LA PALOMA DEL ESPIRITU SANTO"): "4602",
+    (18, "VILLA CURUGUATY"): "4881",
+    (18, "YASY CANY"): "4607",
+}
+
 
 def _normalize(name):
     """Without accents, abbreviations nor the type of place: "(MUNICIPIO)"."""
@@ -47,7 +85,11 @@ def _load_cities():
 
 def find_city(department_code, name):
     """Return the city of the catalog, or None when it is unknown or its name is in several districts."""
-    cities = _load_cities().get(int(department_code or 0), {})
+    department_code = int(department_code or 0)
+    cities = _load_cities().get(department_code, {})
+    alias = ALIASES.get((department_code, _normalize(name)))
+    if alias:
+        return next(city for same_name in cities.values() for city in same_name if city["code"] == alias)
     # Asuncion is the only city of the capital: its neighborhoods are cities in l10n_py_base
     matches = next(iter(cities.values())) if len(cities) == 1 else cities.get(_normalize(name), [])
     head = [city for city in matches if _normalize(city["district_name"]) == _normalize(name)]

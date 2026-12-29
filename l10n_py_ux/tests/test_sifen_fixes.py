@@ -9,9 +9,11 @@ from cryptography.x509.oid import NameOID
 from lxml import etree
 from odoo import Command, fields
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
-from odoo.addons.l10n_py_ux.sifen_cities import find_city
+from odoo.addons.l10n_py_ux.sifen_cities import ALIASES, find_city
 from odoo.exceptions import UserError
 from odoo.tests import tagged
+
+from .common import is_signature_valid
 
 
 @tagged("post_install", "-at_install")
@@ -183,6 +185,12 @@ class TestSifenFixes(AccountTestInvoicingCommon):
         receiver = self.connector._sifen_build_rde(data).DE.gDatGralOpe.gDatRec
         self.assertFalse(receiver.dDirRec or receiver.dNumCasRec or receiver.cDepRec or receiver.cCiuRec)
 
+    def test_city_aliases(self):
+        """Cities that l10n_py_base writes in another way."""
+        for (department, name), code in ALIASES.items():
+            self.assertEqual(find_city(department, name)["code"], code)
+        self.assertEqual(find_city(11, "Itakyry")["name"], "ITAQUYRY")
+
     def test_currency_and_country_names(self):
         """The names are the ones of the SIFEN tables, not the ones of Odoo."""
         self.company_py.write({"l10n_py_ruc": "80012345", "l10n_py_dv": "0"})
@@ -225,8 +233,6 @@ class TestSifenFixes(AccountTestInvoicingCommon):
             self.assertIn("non-taxpayer", "".join(invoice._validate_edi_document_type()))
 
     def test_signature_without_prefix(self):
-        from signxml import XMLVerifier
-
         key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
         name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "SIFEN test")])
         now = fields.Datetime.now()
@@ -273,8 +279,4 @@ class TestSifenFixes(AccountTestInvoicingCommon):
                 "http://www.w3.org/2001/10/xml-exc-c14n#",
             ],
         )
-        XMLVerifier().verify(
-            root,
-            x509_cert=certificate.public_bytes(serialization.Encoding.PEM).decode(),
-            id_attribute="Id",
-        )
+        self.assertTrue(is_signature_valid(root))

@@ -155,6 +155,8 @@ class L10nPyEdiConnector(models.Model):
             c14n_algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
         )
         signer.namespaces = {None: namespaces.ds}
+        # Before 4.2, signxml signs an xmlns that is not in the document
+        signer.excise_empty_xmlns_declarations = True
         signed = signer.sign(
             etree.fromstring(xml_de.encode()),
             key=key,
