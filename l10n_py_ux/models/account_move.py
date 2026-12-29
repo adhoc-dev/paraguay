@@ -3,6 +3,7 @@ import re
 
 from odoo import fields, models
 from odoo.exceptions import UserError
+from odoo.tools.misc import formatLang
 from pysifen.de.bindings.de_v150.unidades_medida_v141 import TcUniMed
 
 from ..sifen_cities import find_city
@@ -52,6 +53,11 @@ class AccountMove(models.Model):
         pdf, _type = self.env["ir.actions.report"]._render_qweb_pdf("l10n_py_edi_base.action_kude_report", self.ids)
         self.l10n_py_kude_pdf = base64.b64encode(pdf)
         self.l10n_py_kude_filename = f"KUDE_{self.l10n_py_cdc}.pdf"
+
+    def _l10n_py_kude_quantity(self, quantity):
+        """With all its decimals, up to the 8 that are sent to SIFEN."""
+        decimals = len(f"{quantity:.8f}".rstrip("0").partition(".")[2])
+        return formatLang(self.env, quantity, digits=max(decimals, 2))
 
     def action_preview_kude(self):
         self.ensure_one()

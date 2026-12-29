@@ -144,6 +144,8 @@ class TestSifenFixes(AccountTestInvoicingCommon):
         # Price of the item, with taxes
         self.assertRegex(kude, r"276\.38[\s\S]*276\.38[\s\S]*Total Operaci")
         self.assertNotIn("Gs.", kude)
+        self.assertEqual(invoice._l10n_py_kude_quantity(0.125), "0.125")
+        self.assertEqual(invoice._l10n_py_kude_quantity(2), "2.00")
 
     def test_validations(self):
         invoice = self._create_invoice({"price_unit": 1000})

@@ -72,7 +72,7 @@
         <xpath expr="//span[@t-field='line.quantity']" position="replace">
             <t t-set="item" t-value="{'cantidad': line.quantity, 'precioUnitario': line.price_unit}" />
             <t t-if="doc._l10n_py_uses_sifen()" t-set="item" t-value="doc._l10n_py_sifen_item_data(line)" />
-            <span t-out="item['cantidad']" t-options='{"widget": "float", "precision": 2}' />
+            <span t-out="doc._l10n_py_kude_quantity(item['cantidad'])" />
         </xpath>
         <xpath expr="//span[@t-field='line.price_unit']" position="replace">
             <span
